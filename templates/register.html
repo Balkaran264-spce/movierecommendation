@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block page %}auth{% endblock %}
+{% block content %}
+<div class="wrap auth-wrap">
+  <form class="auth-card" method="post" action="{{ url_for('auth.register') }}" novalidate>
+    <h1>Create your account</h1>
+    <p class="muted">Save a watchlist, like movies and get recommendations tuned to you.</p>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field {% if errors.username %}has-error{% endif %}"><label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" value="{{ form.username or '' }}" {% if errors.username %}aria-invalid="true" aria-describedby="e-username"{% endif %}>
+      {% if errors.username %}<p class="field-error" id="e-username">{{ errors.username }}</p>{% endif %}</div>
+    <div class="field {% if errors.email %}has-error{% endif %}"><label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" value="{{ form.email or '' }}" {% if errors.email %}aria-invalid="true" aria-describedby="e-email"{% endif %}>
+      {% if errors.email %}<p class="field-error" id="e-email">{{ errors.email }}</p>{% endif %}</div>
+    <div class="field {% if errors.password %}has-error{% endif %}"><label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" {% if errors.password %}aria-invalid="true" aria-describedby="e-password"{% endif %}>
+      <p class="muted small">At least 8 characters, with a letter and a number.</p>
+      {% if errors.password %}<p class="field-error" id="e-password">{{ errors.password }}</p>{% endif %}</div>
+    <div class="field {% if errors.confirm %}has-error{% endif %}"><label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" required {% if errors.confirm %}aria-invalid="true" aria-describedby="e-confirm"{% endif %}>
+      {% if errors.confirm %}<p class="field-error" id="e-confirm">{{ errors.confirm }}</p>{% endif %}</div>
+    <button class="btn btn-primary btn-block" type="submit">Create account</button>
+    <p class="muted small">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+  </form>
+</div>
+{% endblock %}

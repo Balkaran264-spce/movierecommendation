@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Watchlist{% endblock %}
+{% block page %}watchlist{% endblock %}
+{% block content %}
+<div class="wrap page-head">
+  <h1>Your watchlist</h1>
+  <p class="muted">Movies you saved. Mark them as watched when you are done.</p>
+</div>
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Watchlist filter">
+    <button class="tab" role="tab" aria-selected="true" data-status="all">All</button>
+    <button class="tab" role="tab" aria-selected="false" data-status="to_watch" tabindex="-1">To watch</button>
+    <button class="tab" role="tab" aria-selected="false" data-status="watched" tabindex="-1">Watched</button>
+  </div>
+  <p class="results-meta muted" id="wl-meta" aria-live="polite"></p>
+  <div class="grid" id="wl-grid"></div>
+</div>
+{% endblock %}

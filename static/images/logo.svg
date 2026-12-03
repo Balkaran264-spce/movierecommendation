@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CineMatch logo">
+  <defs><clipPath id="lens"><circle cx="24" cy="32" r="18"/></clipPath></defs>
+  <circle cx="24" cy="32" r="18" fill="#8b5cf6"/>
+  <circle cx="40" cy="32" r="18" fill="#e11d48"/>
+  <circle cx="40" cy="32" r="18" fill="#f4f0ff" clip-path="url(#lens)"/>
+  <path d="M28 24v16l13-8z" fill="#0b0d1c"/>
+</svg>

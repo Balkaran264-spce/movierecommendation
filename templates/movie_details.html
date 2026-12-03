@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }}{% endblock %}
+{% block page %}details{% endblock %}
+{% block content %}
+<article class="wrap details" id="details" data-movie-id="{{ movie.id }}">
+  <div class="details-poster" id="details-poster"></div>
+  <div class="details-info">
+    <h1>{{ movie.title }}{% if movie.year %} <span class="year">({{ movie.year }})</span>{% endif %}</h1>
+    <div class="chips" id="details-genres"></div>
+    <div class="rating-line" id="details-rating"></div>
+    <p class="overview" id="details-overview"></p>
+    <div class="tag-line" id="details-tags"></div>
+    <div class="action-row" id="details-actions"></div>
+    <div class="your-rating" id="your-rating"></div>
+  </div>
+</article>
+<section class="wrap section" aria-labelledby="similar-h">
+  <div class="section-head">
+    <h2 id="similar-h">Movies like this</h2>
+    <div class="inline-controls">
+      <label for="similar-n" class="muted">Show</label>
+      <select id="similar-n"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option></select>
+    </div>
+  </div>
+  <p class="muted method-note">Ranked by cosine similarity between TF-IDF vectors of genres and tags. The percentage is the similarity score.</p>
+  <div class="grid grid-rec" id="similar"></div>
+</section>
+{% endblock %}

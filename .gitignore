@@ -1,0 +1,13 @@
+venv/
+__pycache__/
+*.pyc
+.env
+instance/
+.pytest_cache/
+data/*.csv
+data/ml-latest-small/
+data/*.zip
+data/tmdb_cache.json
+data/processed/
+CineMatch.zip
+.setup_done

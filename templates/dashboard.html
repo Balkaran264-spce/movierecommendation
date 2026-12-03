@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page %}dashboard{% endblock %}
+{% block vendor_scripts %}<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="wrap page-head">
+  <h1>Your dashboard</h1>
+  <p class="muted" id="dash-welcome">Loading your activity</p>
+</div>
+
+<div class="wrap dash-top">
+  <section class="panel" aria-labelledby="summary-h">
+    <h2 id="summary-h">Activity summary</h2>
+    <dl class="stats" id="stats"></dl>
+    <div class="chart-box"><canvas id="chart-activity" aria-label="Activity summary chart" role="img"></canvas></div>
+  </section>
+  <section class="panel" aria-labelledby="genre-chart-h">
+    <h2 id="genre-chart-h">Genres you enjoy</h2>
+    <p class="muted small">Counted from movies you liked or rated 4 stars and above.</p>
+    <div class="chart-box"><canvas id="chart-genres" aria-label="Genre breakdown chart" role="img"></canvas></div>
+    <p class="muted" id="genre-empty" hidden>Like a few movies and your genre mix will appear here.</p>
+  </section>
+  <section class="panel" aria-labelledby="prefs-h">
+    <h2 id="prefs-h">Profile and favourite genres</h2>
+    <p class="muted small" id="profile-line"></p>
+    <div class="chips" id="pref-genres">
+      {% for g in genres %}<button type="button" class="chip chip-toggle" aria-pressed="false" data-genre="{{ g }}">{{ g }}</button>{% endfor %}
+    </div>
+    <div class="control-row"><button class="btn btn-primary" id="save-prefs" type="button">Save favourite genres</button><span class="muted small" id="prefs-status" role="status"></span></div>
+  </section>
+</div>
+
+<section class="wrap section" aria-labelledby="dash-rec-h">
+  <div class="section-head"><h2 id="dash-rec-h">Recommended for you</h2><p class="muted" id="dash-rec-note"></p></div>
+  <div class="grid grid-rec" id="dash-recs"></div>
+</section>
+<section class="wrap section" aria-labelledby="dash-liked-h">
+  <div class="section-head"><h2 id="dash-liked-h">Movies you liked</h2></div>
+  <div class="row" id="dash-liked"></div>
+</section>
+<section class="wrap section" aria-labelledby="dash-watch-h">
+  <div class="section-head"><h2 id="dash-watch-h">On your watchlist</h2><a class="link-more" href="{{ url_for('user.watchlist_page') }}">Open watchlist</a></div>
+  <div class="row" id="dash-watch"></div>
+</section>
+<section class="wrap section" aria-labelledby="dash-recent-h">
+  <div class="section-head"><h2 id="dash-recent-h">Recently viewed</h2></div>
+  <div class="row" id="dash-recent"></div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Recommendations{% endblock %}
+{% block page %}recommendations{% endblock %}
+{% block content %}
+<div class="wrap page-head">
+  <h1>Get recommendations</h1>
+  <p class="muted">Start from one movie you like, or describe your taste with genres and a few favourites.</p>
+</div>
+<div class="wrap rec-layout">
+  <div class="tabs" role="tablist" aria-label="Recommendation mode">
+    <button role="tab" id="tab-similar" aria-selected="true" aria-controls="panel-similar" class="tab">Similar to a movie</button>
+    <button role="tab" id="tab-taste" aria-selected="false" aria-controls="panel-taste" class="tab" tabindex="-1">Based on my taste</button>
+  </div>
+
+  <section id="panel-similar" role="tabpanel" aria-labelledby="tab-similar" class="panel">
+    <div class="field picker">
+      <label for="movie-q">Pick a movie</label>
+      <div class="picker-box">
+        <input id="movie-q" type="search" placeholder="Start typing a title" autocomplete="off" aria-autocomplete="list" aria-controls="movie-suggest">
+        <ul id="movie-suggest" class="suggest" role="listbox" hidden></ul>
+      </div>
+      <p class="muted small" id="picked-movie">No movie selected yet.</p>
+    </div>
+    <div class="control-row">
+      <div class="field"><label for="n-similar">How many</label>
+        <select id="n-similar"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option></select></div>
+      <button class="btn btn-primary" id="go-similar" type="button" disabled>Find similar movies</button>
+    </div>
+  </section>
+
+  <section id="panel-taste" role="tabpanel" aria-labelledby="tab-taste" class="panel" hidden>
+    <fieldset class="field">
+      <legend>Favourite genres <span class="muted small">(choose up to 10)</span></legend>
+      <div class="chips" id="taste-genres">
+        {% for g in genres %}<button type="button" class="chip chip-toggle" aria-pressed="false" data-genre="{{ g }}">{{ g }}</button>{% endfor %}
+      </div>
+    </fieldset>
+    <div class="field picker">
+      <label for="seed-q">Movies you like <span class="muted small">(optional)</span></label>
+      <div class="picker-box">
+        <input id="seed-q" type="search" placeholder="Add a movie you enjoyed" autocomplete="off" aria-autocomplete="list" aria-controls="seed-suggest">
+        <ul id="seed-suggest" class="suggest" role="listbox" hidden></ul>
+      </div>
+      <div class="chips" id="seed-chips"></div>
+    </div>
+    {% if current_user.is_authenticated %}
+    <label class="check"><input type="checkbox" id="use-profile" checked> Include my likes, ratings, watchlist and saved genres</label>
+    {% endif %}
+    <div class="control-row">
+      <div class="field"><label for="n-taste">How many</label>
+        <select id="n-taste"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="20">Top 20</option></select></div>
+      <button class="btn btn-primary" id="go-taste" type="button">Get recommendations</button>
+    </div>
+  </section>
+
+  <section aria-live="polite" class="rec-results">
+    <p class="results-meta muted" id="rec-meta"></p>
+    <div class="grid grid-rec" id="rec-results"></div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block page %}error{% endblock %}
+{% block content %}
+<div class="wrap setup-wrap">
+  <h1>{{ code }}</h1>
+  <p class="lead">{{ message }}</p>
+  <p><a class="btn btn-primary" href="{{ url_for('movies_pages.index') }}">Back to home</a></p>
+</div>
+{% endblock %}

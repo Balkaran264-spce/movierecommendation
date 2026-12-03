@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="CineMatch finds movies that match your taste using TF-IDF and cosine similarity on the MovieLens dataset.">
+  <meta name="theme-color" content="#07080f">
+  <title>{% block title %}CineMatch{% endblock %} | CineMatch</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
+  <link rel="icon" sizes="any" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{% block page %}{% endblock %}" data-auth="{{ 1 if current_user.is_authenticated else 0 }}">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#fb3a64"/></linearGradient></defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.4 3.1 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.6L5.5 21V4.5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ url_for('movies_pages.index') }}" aria-label="CineMatch home">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" width="34" height="34" alt="">
+        <span>CineMatch</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="{{ url_for('movies_pages.index') }}" {% if request.endpoint == 'movies_pages.index' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{{ url_for('movies_pages.explore') }}" {% if request.endpoint == 'movies_pages.explore' %}aria-current="page"{% endif %}>Explore</a>
+        <a href="{{ url_for('rec_pages.recommendations_page') }}" {% if request.endpoint == 'rec_pages.recommendations_page' %}aria-current="page"{% endif %}>Recommendations</a>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('user.dashboard') }}" {% if request.endpoint == 'user.dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+          <a href="{{ url_for('user.watchlist_page') }}" {% if request.endpoint == 'user.watchlist_page' %}aria-current="page"{% endif %}>Watchlist</a>
+          <form class="nav-form" method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-ghost btn-sm" type="submit">Sign out ({{ current_user.username }})</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register') }}">Create account</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="wrap flash-area" role="status">
+        {% for category, message in messages %}<p class="flash flash-{{ category }}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="main">{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">CineMatch</p>
+        <p class="muted">Discover Movies That Match Your Taste.</p>
+      </div>
+      <div class="muted footer-credits">
+        <p>Ratings and tags: MovieLens, GroupLens Research (University of Minnesota).</p>
+        {% if tmdb_attribution %}<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>{% endif %}
+        <p>A college project in machine learning and web development.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  {% block vendor_scripts %}{% endblock %}
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

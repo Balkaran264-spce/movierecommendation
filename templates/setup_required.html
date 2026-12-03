@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Setup required{% endblock %}
+{% block page %}setup{% endblock %}
+{% block content %}
+<div class="wrap setup-wrap">
+  <h1>CineMatch needs its movie data</h1>
+  <p class="lead">{{ message }}</p>
+  <ol class="setup-steps">
+    <li>Stop the server (Ctrl+C in the terminal).</li>
+    <li>Run <code>python data/download_data.py</code> to download the MovieLens dataset (about 1 MB).</li>
+    <li>Start CineMatch again with <code>python app.py</code>. The model trains automatically on the first start.</li>
+  </ol>
+  <p class="muted">Prefer to do it by hand? Download <em>ml-latest-small.zip</em> from grouplens.org/datasets/movielens/latest and copy <code>movies.csv</code>, <code>ratings.csv</code>, <code>tags.csv</code> and <code>links.csv</code> into the <code>data</code> folder.</p>
+</div>
+{% endblock %}

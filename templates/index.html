@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Discover movies that match your taste{% endblock %}
+{% block page %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Discover Movies That Match Your Taste.</h1>
+      <p class="lead">Pick a film you love. CineMatch compares its genres, tags and descriptions with every other movie and shows the closest matches, with the reasons.</p>
+      <form class="hero-search" id="hero-search" role="search" action="{{ url_for('movies_pages.explore') }}" method="get" autocomplete="off">
+        <label class="sr-only" for="hero-q">Search movies by title</label>
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="hero-q" name="q" type="search" placeholder="Search a movie title" autocomplete="off" aria-autocomplete="list" aria-controls="hero-suggest">
+        <button class="btn btn-primary" type="submit">Search</button>
+        <ul id="hero-suggest" class="suggest" role="listbox" hidden></ul>
+      </form>
+      <p class="muted hero-hint">Or <a href="{{ url_for('rec_pages.recommendations_page') }}">pick your favourite genres</a> and get recommendations in one step.</p>
+    </div>
+    <aside class="featured" id="featured" aria-label="Featured movie">
+      <div class="skeleton featured-skeleton"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="for-you-h" id="for-you-section">
+  <div class="section-head"><h2 id="for-you-h">Recommended for you</h2><a class="link-more" href="{{ url_for('rec_pages.recommendations_page') }}">Open the recommender</a></div>
+  <div class="row" id="row-for-you"></div>
+</section>
+<section class="wrap section" aria-labelledby="trending-h">
+  <div class="section-head"><h2 id="trending-h">Trending now</h2><p class="muted">Most ratings in the last year of the dataset</p></div>
+  <div class="row" id="row-trending"></div>
+</section>
+<section class="wrap section" aria-labelledby="popular-h">
+  <div class="section-head"><h2 id="popular-h">Popular</h2><p class="muted">Most rated of all time</p></div>
+  <div class="row" id="row-popular"></div>
+</section>
+<section class="wrap section" aria-labelledby="top-h">
+  <div class="section-head"><h2 id="top-h">Top rated</h2><p class="muted">Weighted rating, so a few perfect scores do not win</p></div>
+  <div class="row" id="row-top"></div>
+</section>
+<section class="wrap section" aria-labelledby="genres-h">
+  <div class="section-head"><h2 id="genres-h">Browse by genre</h2></div>
+  <div class="chips" id="genre-chips"></div>
+</section>
+{% endblock %}

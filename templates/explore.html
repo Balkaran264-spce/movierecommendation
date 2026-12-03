@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Explore movies{% endblock %}
+{% block page %}explore{% endblock %}
+{% block content %}
+<div class="wrap page-head">
+  <h1>Explore movies</h1>
+  <p class="muted">Search by title, then narrow by genre, release year and rating.</p>
+</div>
+<div class="wrap explore-layout">
+  <form class="filters" id="filters" autocomplete="off" aria-label="Filters">
+    <div class="field">
+      <label for="f-q">Title</label>
+      <input id="f-q" name="q" type="search" placeholder="Search by title" maxlength="100">
+    </div>
+    <div class="field">
+      <label for="f-genre">Genre</label>
+      <select id="f-genre" name="genre">
+        <option value="">All genres</option>
+        {% for g in genres %}<option value="{{ g }}">{{ g }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field field-pair">
+      <div><label for="f-from">From year</label><input id="f-from" name="year_from" type="number" min="{{ year_min }}" max="{{ year_max }}" placeholder="{{ year_min }}"></div>
+      <div><label for="f-to">To year</label><input id="f-to" name="year_to" type="number" min="{{ year_min }}" max="{{ year_max }}" placeholder="{{ year_max }}"></div>
+    </div>
+    <div class="field">
+      <label for="f-rating">Minimum average rating</label>
+      <select id="f-rating" name="min_rating">
+        <option value="">Any rating</option>
+        <option value="3">3.0 or higher</option>
+        <option value="3.5">3.5 or higher</option>
+        <option value="4">4.0 or higher</option>
+        <option value="4.5">4.5 or higher</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-sort">Sort by</label>
+      <select id="f-sort" name="sort">
+        <option value="popularity">Most popular</option>
+        <option value="rating">Highest rated</option>
+        <option value="year">Newest</option>
+        <option value="title">Title A to Z</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" type="button" id="f-reset">Reset filters</button>
+  </form>
+  <section aria-live="polite">
+    <p class="results-meta muted" id="results-meta">Loading movies</p>
+    <div class="grid" id="results"></div>
+    <nav class="pager" id="pager" aria-label="Pagination"></nav>
+  </section>
+</div>
+{% endblock %}
